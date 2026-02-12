@@ -1,0 +1,44 @@
+﻿@model IEnumerable<mvc.Models.Pessoas>
+
+@{
+    ViewData["Title"] = "Listagem de Cadastros";
+}
+
+<h4>Listagem de Cadastros</h4>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-success btn-sm">Novo cadastro</a>
+</p>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+           
+            <th>@Html.DisplayNameFor(model => model.Nome)</th>
+            <th>@Html.DisplayNameFor(model => model.Idade)</th>
+            <th>@Html.DisplayNameFor(model => model.Peso)</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                
+                <td>@Html.DisplayFor(modelItem => item.Nome)</td>
+                <td>@Html.DisplayFor(modelItem => item.Idade)</td>
+                <td>@Html.DisplayFor(modelItem => item.Peso)</td>
+                <td>
+                    <a asp-controller="Pessoas" asp-action="Edit" asp-route-id="@item.pessoaid" class="btn btn-outline-info btn-sm">
+                        Atualizar
+                    </a>
+                    <form asp-controller="Pessoas" asp-action="Delete" asp-route-id="@item.pessoaid" method="post" onsubmit="return confirm('Prosseguir com a exclusão do usuario @item.Nome?');" style="display:inline">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Excluir</button>
+                    </form>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

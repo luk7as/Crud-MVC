@@ -1,0 +1,51 @@
+﻿@model HomeModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+<!-- Hero Section -->
+<div class="hero text-white text-center py-5">
+ <h1 class="display-4 fw-bold">Bem-vindo ao Sistema de Cadastro</h1>
+    <p class="lead mt-3">Gerencie seus cadastros de forma rápida, prática e segura.</p>
+    <div class="mt-4">
+        <a class="btn btn-success btn-lg me-2" href="@Url.Action("Create", "Pessoas")">Novo Cadastro</a>
+        <a class="btn btn-info btn-lg" href="@Url.Action("Index", "Pessoas")">Acessar lista</a>
+    </div>
+</div>
+
+
+<div class="container instructions mt-5">
+    <h2 class="mb-4">Como usar o sistema</h2>
+    <div class="row text-center">
+        <div class="col-md-4 mb-3">
+            <h5>Novo Cadastro</h5>
+            <p>Clique em "Novo Cadastro" para cadastrar um novo usuário.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <h5>Ver Lista</h5>
+            <p>Visualize todas as pessoas cadastradas rapidamente.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <h5>Editar / Excluir</h5>
+            <p>Atualize ou remova cadastros com apenas alguns cliques.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Ilustração + Texto -->
+<div class="container mt-5">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2>Organize seus cadastros facilmente</h2>
+            <p>Nosso sistema ajuda você a gerenciar informações de pessoas de forma rápida, segura e confiável. Todos os cadastros ficam acessíveis e atualizáveis a qualquer momento.</p>
+            <a class="btn btn-primary" href="@Url.Action("Index", "Pessoas")">Ver Pessoas</a>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center mt-5 p-3 bg-dark text-white">
+    &copy; 2026 - Meu Primeiro Site em MVC | Sistema de cadastro de pessoas
+</footer>
+
+
